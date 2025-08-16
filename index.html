@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="container">
+        <header
+            class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
+            <div class="col-md-3 mb-2 mb-md-0"> <a href="/"
+                    class="d-inline-flex link-body-emphasis text-decoration-none"> <svg class="bi" width="3"></svg>
+
+                    <img src="data:image/png;base64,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"
+                        alt="">
+                    </svg> </a> </div>
+            <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
+                <li><a href="#" class="nav-link px-2 link-secondary">Home</a></li>
+                <li><a href="#" class="nav-link px-2">Features</a></li>
+                <li><a href="#" class="nav-link px-2">Pricing</a></li>
+                <li><a href="#" class="nav-link px-2">FAQs</a></li>
+                <li><a href="#" class="nav-link px-2">About</a></li>
+            </ul>
+            <div class="col-md-3 text-end"> <button type="button" class="btn btn-outline-primary me-2">Make An
+                    Order</button>>
+            </div>
+        </header>
+    </div>
+
+    </style>
+    </head>
+
+    <img style="display: block;-webkit-user-select: none;margin: auto;cursor: -webkit-zoom-in;background-color: hsl(0, 0%, 90%);transition: background-color 300ms;"
+        src="c:\Users\ASIM\Documents\DiFood.jpg" width="500" height="400">
+    <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+
+        </div>
+    </div>
+
+    <section class="header8 cid-rNKHrIArCA" id="header8-5">
+
+
+
+        <div class="mbr-overlay" style="opacity: 0; background-color: rgb(95, 202, 199);">
+        </div>
+
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9 text-center">
+                    <h1 class="mbr-section-title mbr-bold mbr-fonts-style display-2">Our Specialties</h1>
+                </div>
+                <div class="col-lg-9 text-center">
+
+
+                </div>
+            </div>
+            <div class="row justify-content-center text-md-left bottom__block">
+
+
+
+                <div class="col-md-4 d-flex flex-column bottom__card">
+
+                    <div class="image col-lg-8 col-8">
+                        <img src="c:\Users\ASIM\Documents\bakery5-340x227.jpg" alt="Mobirise" title="">
+                    </div>
+
+                    <p class="mbr-text mx-auto mbr-fonts-style display-7">Cupcakes</p>
+                </div>
+                <div class="col-md-4 d-flex flex-column bottom__card">
+
+                    <div class="image col-lg-8 col-8">
+                        <img src="c:\Users\ASIM\Documents\bakery6-340x227.jpg" alt="Mobirise" title="">
+                    </div>
+
+                    <p class="mbr-text mx-auto mbr-fonts-style display-7">Macarons</p>
+                </div>
+                <div class="col-md-4 d-flex flex-column bottom__card">
+
+                    <div class="image col-lg-8 col-8">
+                        <img src="c:\Users\ASIM\Documents\bakery8-406x271.jpg" alt="Mobirise" title="">
+                    </div>
+
+                    <p class="mbr-text mx-auto mbr-fonts-style display-7">Small Cakes</p>
+                </div>
+                <div class="col-md-4 d-flex flex-column bottom__card">
+
+                    <div class="image col-lg-8 col-8">
+                        <img src="c:\Users\ASIM\Documents\bakery9-406x271.jpg" alt="Mobirise" title="">
+                    </div>
+
+                    <p class="mbr-text mx-auto mbr-fonts-style display-7">Croissants</p>
+                </div>
+                <div class="col-md-4 d-flex flex-column bottom__card">
+
+                    <div class="image col-lg-8 col-8">
+                        <img src="c:\Users\ASIM\Documents\bakery10-406x271.jpg" alt="Mobirise" title="">
+                    </div>
+
+                    <p class="mbr-text mx-auto mbr-fonts-style display-7">Apple Pie</p>
+                </div>
+                <div class="col-md-4 d-flex flex-column bottom__card">
+
+                    <div class="image col-lg-8 col-8">
+                        <img src="c:\Users\ASIM\Documents\bakery11-406x271.jpg" alt="Mobirise" title="">
+                    </div>
+
+                    <p class="mbr-text mx-auto mbr-fonts-style display-7">Cheesecake</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <svg class="bi mt-4 mb-3" style="color: var(--bs-indigo);" width="100" height="100" aria-hidden="true">
+        <use xlink:href="#birthday cake"></use>
+    </svg>
+    <bg-image src=""></bg-image>
+    <div class="mbr-section-title" style="opacity: 0.8; background-color: rgb(95, 202, 199);">
+
+
+        <div class="container btn-outline-white">
+            <div class="row text-center justify-content-center">
+                <div class="col-xl-10 col-lg-10">
+                    <div class="block__inner">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8 col-md-10">
+                                <span class="mbr-iconfont fa-birthday-cake fa"></span>
+                                <h2 class="mbr-section-title mbr-bold mbr-fonts-style display5 .bg-info">Magic
+                                    Processing</h2>
+                                <p class="mbr-text mbr-fonts-style display-4">Lorem ipsum dolor sit amet, consectetur
+                                    adipisicing elit. Saepe minus nisi, nostrum commodi dignissimos officiis et quaerat
+                                    corrupti facilis quasi.
+                                    <br>
+                                </p>
+                                <button type="button" class="btn btn-info">Discover More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div></div>
+    <div class="col-lg-9 text-center">
+        <h1 class="mbr-section-title mbr-bold mbr-fonts-style display-2">Our creations</h1>
+    </div>
+    <div class="row justify-content-center text-md-left bottom__block">
+
+
+
+        <div class="col-md-4 d-flex flex-column bottom__card">
+
+            <div class="image col-lg-8 col-8 " width="50" height="50">
+                <img src="c:\Users\ASIM\Documents\bakery18-1200x800 (1).jpg" alt="Mobirise" title="">
+            </div>
+
+            <p class="mbr-text mx-auto mbr-fonts-style display-7">Cupcakes</p>
+        </div>
+        <div class="col-md-4 d-flex flex-column bottom__card">
+
+            <div class="image col-lg-8 col-8">
+                <img src="c:\Users\ASIM\Documents\bakery19-1200x800-800x533 (1).jpg" alt="Mobirise" title="">
+            </div>
+
+            <p class="mbr-text mx-auto mbr-fonts-style display-7">Macarons</p>
+        </div>
+        <div class="col-md-4 d-flex flex-column bottom__card">
+
+            <div class="image col-lg-8 col-8">
+                <img src="c:\Users\ASIM\Documents\bakery15-1200x800-800x533.jpg" alt="Mobirise" title="">
+            </div>
+
+            <p class="mbr-text mx-auto mbr-fonts-style display-7">Small Cakes</p>
+        </div>
+        <div class="col-md-4 d-flex flex-column bottom__card">
+
+            <div class="image col-lg-8 col-8">
+                <img src="c:\Users\ASIM\Documents\bakery14-1200x800-800x533.jpg" alt="Mobirise" title="">
+            </div>
+
+            <p class="mbr-text mx-auto mbr-fonts-style display-7">Croissants</p>
+        </div>
+        <div class="col-md-4 d-flex flex-column bottom__card">
+
+            <div class="image col-lg-8 col-8">
+                <img src="c:\Users\ASIM\Documents\bakery13-1200x800-800x533 (1).jpg" alt="Mobirise" title="">
+            </div>
+
+            <p class="mbr-text mx-auto mbr-fonts-style display-7">Apple Pie</p>
+        </div>
+        <div class="col-md-4 d-flex flex-column bottom__card">
+
+            <div class="image col-lg-8 col-8">
+                <img src="c:\Users\ASIM\Documents\bakery17-1200x800-800x533.jpg" alt="Mobirise" title="">
+            </div>
+
+            <p class="mbr-text mx-auto mbr-fonts-style display-7">Cheesecake</p>
+        </div>
+    </div>
+    <div class="container py-5">
+        <h1 class="text-body-emphasis">RECIPIES FOR YOU</h1>
+        <p class="col-lg-8 mx-auto lead">
+            Ingredients:
+            <code>.6 large Bramley apples, finely sliced</code> 200g unsalted butter <br> 140g raisins <br> 100g soft
+            brown sugar. <br>4 eggs <br>200g self-raising flour
+        </p>
+        <div class="image col-lg-8 col-8  width=" 100" height="100">
+            <img src="c:\Users\ASIM\Documents\bakery22-1-240x240.jpg" alt="">
+        </div>
+        <div class="row justify-content-center .bg-danger-subtle">
+            <div class="col-xl-10 text-center">
+                <h2 class="mbr-section-title mbr-bold mbr-fonts-style display-5 bg-danger-subtle">Clients Say</h2>
+            </div>
+            <div class="col-lg-10 col-sm-10">
+                <div
+                    class="col justify-content-center text-center justify-content-lg-end bg-danger-subtle title-section ">
+                    <div class="row-xl-1 bg-danger-subtle text-center justify-content-center align-items-center"></div>
+                    <div class="image col-lg-1 
+                        </div>">
+                        <img src="c:\Users\ASIM\Downloads\Avatar (2).png" alt="Mobirise" title="">
+                    </div>
+                    <div class="content__block text-lg-left col-xl-4 col-lg-5 col-md-8 col-sm-10 bg-danger-subtle">
+                        <p class="  text-center ">Quas magni ab officia <br> vero aperiam voluptate eaque <br> deleniti,
+                            quae aliquam, est!</p>
+                        <p class="signature ls2fw500 mbr-fonts-style display-4 fs-5 text">Anna White</p> <br>
+                        <p class="company mbr-fonts-style display-4 fs-5 text">Customer</p>
+                    </div>
+
+                    <div class="image col-lg-1">
+                        <img src="c:\Users\ASIM\Downloads\Avatar.png" alt="Mobirise" title="">
+                    </div>
+                    <div class="content__block text-lg-left col-xl-4 col-lg-5 col-md-8 col-sm-10">
+                        <p class="mbr-text mbr-fonts-style display-4 fs-5 text">Qui id autem reprehenderit porro, amet
+                            unde quia eligendi repudiandae! Quaerat, nesciunt.</p>
+                        <p class="signature ls2fw500 mbr-fonts-style display-4 fs-5 text">Liza Green</p>
+                        <p class="company mbr-fonts-style display-4 fs-5 text">Customer</p>
+                    </div>
+                    <div class="col-xl-1"></div>
+                    <div class="image col-lg-1">
+                        <img src="c:\Users\ASIM\Downloads\Avatar.png" alt="Mobirise" title="">
+                    </div>
+                    <div class="content__block text-lg-left col-xl-4 col-lg-5 col-md-8 col-sm-10">
+                        <p class="mbr-text mbr-fonts-style display-4 fs-5 text">Assumenda numquam, minima sapiente enim
+                            tempore modi autem obcaecati voluptatum, natus sequi.</p>
+                        <p class="signature ls2fw500 mbr-fonts-style display-4 fs-5 text">Kate Gray</p>
+                        <p class="company mbr-fonts-style display-4 fs-5 text">Customer</p>
+                    </div>
+
+                    <div class="image col-lg-1 ">
+                        <img src="c:\Users\ASIM\Downloads\Avatar (2).png" alt="Mobirise" title="">
+                    </div>
+                    <div class="content__block text-lg-left col-xl-4 col-lg-5 col-md-8 col-sm-10">
+                        <p class="mbr-text mbr-fonts-style-normal display-4 fs-5 text">Numquam quisquam libero quam
+                            veritatis. Asperiores voluptate quos illo debitis aperiam?</p>
+                        <p class="signature ls2fw500 mbr-fonts-style display-4 fs-5 text">David Black</p>
+                        <p class="company mbr-fonts-style display-4 fs-5 text">Customer</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-10">
+            <div class="text-center text-lg-left">
+                <h2 class="mbr-section-title mbr-bold mbr-fonts-style display-5">Our Special Cakes</h2>
+            </div>
+            <div class="row justify-content-center no-gutters">
+                <div class="col-sm-4 col-10 column bg-primary">
+
+
+
+                    <div class="table__title text-center text-sm-left px-0 border__bot">
+                        <h3 class="title ls2fw500 mbr-fonts-style display-7">Goods</h3>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Almond Cookie</p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Apple Pie</p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Baklava</p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Banana Split</p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Biscuit<br></p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Blueberry Muffin<br></p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Brownie</p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Butterscotch<br></p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Chocolate Cake<br></p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Chocolate Spread<br></p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Cinnamon Roll<br></p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Cream Pie<br></p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">Doughnut<br></p>
+                    </div>
+                    <div class="cell text-center text-sm-left border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">and ect.<br></p>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-10 column text-center text-sm-left bg-primary">
+
+
+
+
+
+
+                    <div class="table__title text-center text-center px-0 border__bot bg-primary">
+                        <h3 class="title ls2fw500 mbr-fonts-style display-7">Price</h3>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$36.18</p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$20</p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$37.35</p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$3</p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$4</p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$6.75<br><br></p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$30</p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$10</p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$33</p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$17<br><br></p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$20</p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$31</p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">$1.5</p>
+                    </div>
+                    <div class="cell text-center text-center border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7"></p>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-10 column text-center text-sm-left bg-primary">
+
+
+
+
+
+
+                    <div class="table__title text-center text-sm-right px-0 border__bot bg-primary">
+                        <h3 class="title ls2fw500 mbr-fonts-style display-7">Amount (g)</h3>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot bg-primary">
+                        <p class="mbr-fonts-style mbr-text display-7">100</p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">2100</p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">150</p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">130</p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">230</p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">90<br><br></p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">2300</p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">100</p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">1900</p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">100<br><br></p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">80</p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">1500</p>
+                    </div>
+                    <div class="cell text-center text-sm-right border__bot">
+                        <p class="mbr-fonts-style mbr-text display-7">90</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row-lg-4 d-flex flex-column text-center text-lg-left mt-5 content__block">
+                <h3 class="mbr-fonts-style title__text display-6">Have a Questions?</h3>
+
+
+                <p class="mbr-fonts-style text display-6 bg-info">Please call us and we will answer you.<br><br>Phone:
+                    <br>+7
+                    (123) 456-78-90</p>
+            </div>
+            <section class="header10 cid-rNPmqrXLIz" id="header10-j">
+
+                <div class="mbr-overlay" style="opacity: 0.8; background-color: rgb(75, 67, 66);">
+                </div>
+
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="mbr-white col-xl-8 col-lg-10">
+                            <h1 class="mbr-section-title align-center mbr-bold mbr-fonts-style display-2">Get Our Sweet
+                                News</h1>
+
+                        </div>
+                    </div>
+                    <div class="dragArea row">
+
+<div class="col form-group " data-for="email">
+<input type="email" name="email" placeholder="Your email adress" data-form-field="Email" required="required" class="form-control display-7" value="" id="email-header10-j">
+</div>
+<div class="col-auto input-group-btn"><button type="submit" class="btn btn-lg btn-primary display-7">Subscribe</button></div>
+</div>
+<div class="socials text-black bg-danger-subtle">
+             <p class="title__social ls2fw500 align-center mbr-fonts-style display-6">FOLLOW US</p>
+            <div class="icons-menu">
+                <section class="footer1 cid-rNPqI5iwy5" id="footer1-l">
+
+    
+
+    
+
+    <div class="container .bg-danger-subtle">
+        <div class="row justify-content-between align-items-center wrapper .bg-danger-subtle">
+            <div class="col-lg-4 col-sm-6 text-sm-right text-lg-left order-1 order-lg-0 .bg-danger-subtle">
+                <ul class="foot__menu justify-content-center justify-content-sm-start .bg-danger-subtle">
+                    
+                    
+                    
+                <li class="menu__items mbr-fonts-style display-6 .bg-danger-subtle">
+                        About us
+                    </li><li class="menu__items mbr-fonts-style display-6 .bg-danger-subtle">Vacancies</li><li class="menu__items mbr-fonts-style display-6">
+                        Contacts
+                    </li></ul>
+            </div>
+            <div class="mb-lg-0 col-lg-auto order-0 text-center brand .bg-danger-subtle">
+               
+                 <img class="logo__image" src="c:\Users\ASIM\Documents\sweet-bakery-72x72.png" alt="Mobirise" title="">
+            </div>
+            <div class="col-lg-4 col-sm-6 text-center text-sm-left text-lg-right order-2 order-lg-0">
+                  <a href="http://my.mobirise.com/buy.php?p=89"><p class="menu__items mbr-fonts-style display-4">Make an Order</p></a>
+                
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-xl-4 col-lg-5 col-md-6 col-sm-8 text-center privacy ">
+               <p class="mbr-text mbr-fonts-style display-5">© Copyright 2020 Mobirise - All Rights Reserved</p>
+            </div>
+        </div>
+                
+       </div>
+</section>
+              
+              
+            
+                                <script
+                                    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+                                    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+                                    crossorigin="anonymous"></script>
+</body>
+
+</html>
